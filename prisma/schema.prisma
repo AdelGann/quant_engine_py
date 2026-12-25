@@ -1,0 +1,58 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = 5
+}
+
+model Trade {
+  id        Int      @id @default(autoincrement())
+  symbol    String
+  side      String   // "LONG"
+  entry     Float
+  exit      Float
+  size      Float    // % del capital
+  result    Float    // % de ganancia/pérdida
+  closedAt  DateTime
+  createdAt DateTime @default(now())
+}
+
+model Candle {
+  id        Int      @id @default(autoincrement())
+  symbol    String   // Ej: "SOLUSDT"
+  interval  String   // Ej: "1d", "4h"
+  openTime  DateTime
+  open      Float
+  high      Float
+  low       Float
+  close     Float
+  volume    Float
+
+  @@unique([symbol, interval, openTime])
+}
+
+model Signal {
+  id         Int      @id @default(autoincrement())
+  symbol     String
+  score      Float    // De 0 a 100
+  rsi        Float
+  ema200     Float
+  support    Float?
+  action     String   // "BUY", "WAIT"
+  createdAt  DateTime @default(now())
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String?
+  googleId     String?  @unique
+  avatarUrl    String?
+  role         String   @default("user")
+  createdAt    DateTime @default(now())
+}
