@@ -1,5 +1,11 @@
 # Pendientes del backend — qué falta y cómo implementarlo
 
+> **Arquitectura actual (split NestJS/Python):** la API pública de producto (auth, market/velas,
+> noticias RSS -> tabla `News`, proxy `/quant` + WS) vive en `../api` (NestJS :8000). Este repo
+> (`quant-engine`) es el motor quant/ML interno (:8001): Fase 1 (ecuaciones/scorer/predictor/WS)
+> y Fase 2 (ML consume `Candle` y `News` desde PostgreSQL). Ver `docs/arquitectura_nestjs_python.md`.
+
+
 > Estado real del proyecto (actualizado). Lo que ya está hecho vive en el código;
 > acá quedan las tareas que faltan, con pistas de cómo hacerlas.
 
