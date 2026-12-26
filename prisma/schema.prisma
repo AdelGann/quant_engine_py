@@ -56,3 +56,17 @@ model User {
   role         String   @default("user")
   createdAt    DateTime @default(now())
 }
+
+model News {
+  id          Int      @id @default(autoincrement())
+  title       String   @unique
+  source      String
+  url         String?
+  publishedAt DateTime
+  tag         String
+  score       Int
+  sentiment   String
+  createdAt   DateTime @default(now())
+
+  @@index([publishedAt])
+}

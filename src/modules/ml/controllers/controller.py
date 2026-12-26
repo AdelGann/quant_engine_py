@@ -1,6 +1,4 @@
 """Controller del módulo ML (equivale a un @Controller de NestJS)."""
-import asyncio
-
 from fastapi import APIRouter, Depends
 
 from ..dto.dto import NewsFeatures, NewsOut
@@ -22,7 +20,7 @@ async def news(
     limit: int = 60,
     service: MlService = Depends(get_ml_service),
 ):
-    items = await asyncio.to_thread(service.fetch_news, symbol, days, limit)
+    items = await service.fetch_news(symbol, days, limit)
     return [
         NewsOut(
             title=n.title,
@@ -41,4 +39,4 @@ async def news(
 async def news_features(
     symbol: str | None = None, service: MlService = Depends(get_ml_service)
 ):
-    return await asyncio.to_thread(service.news_features, symbol)
+    return await service.news_features(symbol)
