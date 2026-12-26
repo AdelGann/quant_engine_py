@@ -11,6 +11,7 @@ from prisma import Prisma
 from ..domain import equations
 from ..config.config import (
     INTERVAL_HOURS,
+    PIVOT_K,
     PREDICT_DEFAULT_MOVE_PCT,
     PREDICT_DRIFT_DAMP_HOURS,
     PREDICT_RUNS,
@@ -54,8 +55,15 @@ class QuantService:
         ema200 = equations.ema(closes, 200)
         rsi14 = equations.rsi(closes, 14)
 
-        support_zones = equations.find_support_zones(lows)
-        resistance_zones = equations.find_resistance_zones(highs)
+        # Soportes/resistencias: pivote y umbral de clustering adaptados al timeframe/volatilidad.
+        # En 1D un umbral fijo de 1.5% fragmentaba niveles y una ventana k=5 ignoraba los
+        # mínimos recientes; ahora el umbral escala con el ATR (0.8·ATR%) y k se ajusta por TF.
+        atr14 = equations.atr(highs, lows, closes, 14)
+        atr_pct = float(atr14[-1]) / close if close and not math.isnan(atr14[-1]) else 0.015
+        cluster_thr = max(0.003, min(0.05, 0.8 * atr_pct))
+        pivot_k = PIVOT_K.get(interval, 5)
+        support_zones = equations.find_support_zones(lows, k=pivot_k, threshold=cluster_thr)
+        resistance_zones = equations.find_resistance_zones(highs, k=pivot_k, threshold=cluster_thr)
         supports = [z["level"] for z in support_zones]
         support_touches = {z["level"]: z["touches"] for z in support_zones}
         resistance_touches = {z["level"]: z["touches"] for z in resistance_zones}

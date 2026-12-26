@@ -56,3 +56,17 @@ PREDICT_DRIFT_DAMP_HOURS = 6.0
 
 # % por defecto si no hay soporte/resistencia
 PREDICT_DEFAULT_MOVE_PCT = {"5m": 0.5, "1h": 1.5}
+
+
+# Ventana de pivote (velas a cada lado) para detectar mínimos/máximos locales según timeframe.
+# Timeframes altos usan ventanas más cortas para no ignorar los swings recientes.
+PIVOT_K = {
+    "1m": 5,
+    "5m": 5,
+    "15m": 4,
+    "30m": 4,
+    "1h": 3,
+    "4h": 3,
+    "1d": 2,
+    "1w": 2,
+}
