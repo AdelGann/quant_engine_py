@@ -7,6 +7,8 @@
 ## Empezar por acá
 | Documento | Qué contiene |
 |---|---|
+| **`contexto_para_gemini.md`** | Contexto maestro autocontenido (estado, arquitectura, velas, ecuaciones, datos, artículo v2 y preguntas) para consultar con Gemini/LLM |
+
 | **`libro_de_estudio_velas_y_ecuaciones.md`** | Libro de estudio de velas (OHLCV), agregación, retornos, EMA/SMA/Wilder/RSI/ATR/MACD/Bollinger, soportes/resistencias, scorer/ETA, **ejercicios propuestos + soluciones** y plan de 4 semanas |
 | **`guia_numpy_ecuaciones.md`** | Explicación ecuación por ecuación con implementación NumPy paso a paso |
 
