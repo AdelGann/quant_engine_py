@@ -25,16 +25,13 @@
 
 ## 1. ML Fase 2 (el corazón del artículo)
 
-**Base implementada** (ver `docs/ml_inicio_rapido.md`): `text.py` (tokenizador + léxico),
-`features.py`, `labeling.py`, `model.py`, `services/dataset.py`, `scripts/train_ml.py` y
-`tests/test_ml_fase2.py`. El CLI entrena por símbolo/timeframe, evalúa walk-forward vs leakage,
-hace backtest simple y guarda `models/rf_*.joblib` + métricas JSON.
+Seguí **`docs/guia_ml_fase2.md`** (guía completa de iniciante). Archivos a crear en `src/modules/ml/domain/`:
 
-Pendiente para vos / iteración:
-- Ajustar features, tokenizador/léxico, barreras por timeframe e hiperparámetros (sin mirar test).
-- Bajar más velas (paginación >1000) y evaluar baselines (scorer Fase 1, azar, buy & hold).
-- Integrar `MlService.train/predict` y endpoints NestJS `POST /ml/train`, `GET /ml/predict/{symbol}`.
-- Noticias históricas: `News` se acumula desde dic-2026; importar archivo externo si querés cobertura pasada.
+- `features.py` — matriz X sin lookahead (RSI, EMA50/200, ATR, dist_support, volumen z, retornos, noticias 14-16).
+- `labeling.py` — triple barrera (TP +10%, SL -3%, 15 velas; o barreras por timeframe).
+- `model.py` — RandomForest + walk-forward; contraste con leakage (split aleatorio) vs honesto.
+
+Después: endpoints `POST /ml/train`, `GET /ml/predict/{symbol}` y comparar contra el predictor de volatilidad (Fase 1) y el scorer.
 
 ---
 

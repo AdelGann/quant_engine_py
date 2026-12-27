@@ -4,10 +4,8 @@ import asyncio
 
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 
-from src.modules.market.providers.providers import get_market_service
-from src.modules.market.services.service import MarketService
-
 from ..config.config import INTERVALS, WATCHLIST
+from ..providers.prices import fetch_prices
 from ..providers.providers import get_quant_service
 from ..services.service import QuantService
 
@@ -20,7 +18,6 @@ INTERVAL_SECONDS = 5
 async def screener_ws(
     websocket: WebSocket,
     service: QuantService = Depends(get_quant_service),
-    market: MarketService = Depends(get_market_service),
 ):
     await websocket.accept()
     interval = websocket.query_params.get("interval", "1d")
@@ -29,7 +26,7 @@ async def screener_ws(
 
     try:
         while True:
-            prices = await asyncio.to_thread(market.fetch_prices, WATCHLIST)
+            prices = await asyncio.to_thread(fetch_prices, WATCHLIST)
 
             scores = []
             for symbol in WATCHLIST:
